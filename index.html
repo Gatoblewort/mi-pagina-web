@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alonzo's - Fabricación de Muebles y Maquinaria Industrial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c5530, #4a7c59);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2.2rem; /* Tamaño aumentado */
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 12px;
+            font-size: 2rem; /* Ícono más grande */
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem; /* Texto del menú más grande */
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section con Slideshow */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem; /* Título más grande */
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem; /* Texto más grande */
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #ffed4a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 2rem; /* Más padding */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem; /* Títulos de sección más grandes */
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.3rem;
+            color: #666;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            font-size: 3.5rem; /* Íconos más grandes */
+            color: #4a7c59;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem; /* Títulos de servicio más grandes */
+            margin-bottom: 1.2rem;
+            color: #2c5530;
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* About */
+        .about {
+            background: #2c5530;
+            color: white;
+            padding: 100px 2rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem; /* Título más grande */
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: #4a7c59;
+        }
+
+        .contact-item div {
+            flex: 1;
+        }
+
+        .contact-item strong {
+            font-size: 1.2rem;
+            color: #2c5530;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content .logo {
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+            transform: scale(1.2);
+        }
+
+        /* Chat Bubble */
+        .chat-bubble {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 70px;
+            height: 70px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .chat-bubble:hover {
+            transform: scale(1.15);
+            background: #128C7E;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 25px;
+            width: 380px;
+            height: 520px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #2c5530;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 85%;
+            word-wrap: break-word;
+            font-size: 1rem;
+        }
+
+        .message.bot {
+            background: #e5e5ea;
+            align-self: flex-start;
+            border-bottom-left-radius: 8px;
+        }
+
+        .message.user {
+            background: #2c5530;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 8px;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input input:focus {
+            border-color: #4a7c59;
+        }
+
+        .chat-input button {
+            background: #2c5530;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: #4a7c59;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                gap: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+
+            .chat-window {
+                width: 320px;
+                height: 450px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+                ALONZO'S
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section con Slideshow -->
+    <section class="hero" id="inicio">
+        <div class="slideshow">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1576675466969-38eeae4b41f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556227834-09f1de7a7db4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1601760561441-16420502c7e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80')"></div>
+        </div>
+        <div class="hero-content">
+            <h1>CALIDAD EN CADA DETALLE</h1>
+            <p>Especialistas en fabricación de muebles personalizados, mantenimiento industrial y desarrollo de maquinaria a medida</p>
+            <a href="#contacto" class="cta-button">SOLICITAR PRESUPUESTO</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="section-title">
+            <h2>NUESTROS SERVICIOS</h2>
+            <p>Soluciones integrales para tus necesidades industriales y domésticas</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3>Muebles Personalizados</h3>
+                <p>Diseño y fabricación de muebles a medida en madera, melamina y otros materiales de primera calidad para hogares y negocios</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-toolbox"></i>
+                </div>
+                <h3>Mantenimiento Especializado</h3>
+                <p>Servicios de mantenimiento preventivo y correctivo para equipos industriales, garantizando máximo rendimiento y durabilidad</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Fabricación de Máquinas</h3>
+                <p>Desarrollo y construcción de maquinaria especializada según tus requerimientos específicos para optimizar tus procesos productivos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>10 AÑOS DE EXPERIENCIA</h2>
+                <p>En <strong>ALONZO'S</strong> combinamos la tradición de la carpintería con la tecnología más avanzada en fabricación y mantenimiento industrial.</p>
+                <p>Nuestro equipo de profesionales garantiza calidad, durabilidad y satisfacción en cada proyecto, desde pequeños muebles hasta compleja maquinaria industrial.</p>
+                <ul style="margin-top: 2rem; list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><i class="fas fa-check" style="color: #ffd700; margin-right: 12px;"></i> Materiales de primera calidad</li>
+                    <li style="margin-bottom: 0.8rem;"><i class="fas fa-check" style="color: #ffd700; margin-right: 12px;"></i> Diseños personalizados a medida</li>
+                    <li style="margin-bottom: 0.8rem;"><i class="fas fa-check" style="color: #ffd700; margin-right: 12px;"></i> Garantía en todos nuestros trabajos</li>
+                    <li style="margin-bottom: 0.8rem;"><i class="fas fa-check" style="color: #ffd700; margin-right: 12px;"></i> Entrega puntual y profesional</li>
+                </ul>
+            </div>
+            <div class="about-stats">
+                <div style="background: rgba(255,255,255,0.1); padding: 2.5rem; border-radius: 15px;">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; text-align: center;">NUESTROS LOGROS</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #ffd700;">300+</div>
+                            <div>Proyectos Completados</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #ffd700;">10+</div>
+                            <div>Años de Experiencia</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #ffd700;">95%</div>
+                            <div>Clientes Satisfechos</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #ffd700;">40+</div>
+                            <div>Máquinas Fabricadas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="section-title">
+            <h2>CONTÁCTANOS</h2>
+            <p>¿Tienes un proyecto en mente? ¡Hablemos!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>DIRECCIÓN</strong>
+                        <p>Calle Azahares #6, Col. 2 de Septiembre<br>Melchor Ocampo, Estado de México</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>TELÉFONO</strong>
+                        <p>55 2077 5461</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>EMAIL</strong>
+                        <p>fernandoalonzomendoza333@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>HORARIO DE ATENCIÓN</strong>
+                        <p>Lun-Vie: 8:00 AM - 6:00 PM</p>
+                        <p>Sáb: 8:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Botón de Google Forms -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeVO78JIcFpIdT4F0iReeeOFJz04z3l2r-2CKi1COYwC4nZMw/viewform?usp=dialog" 
+                   target="_blank" 
+                   class="cta-button" 
+                   style="text-align: center; margin-top: 30px; display: block; text-decoration: none;">
+                    <i class="fas fa-edit"></i> SOLICITAR PRESUPUESTO ONLINE
+                </a>
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 2.5rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                <h3 style="color: #2c5530; margin-bottom: 1.5rem; text-align: center; font-size: 1.5rem;">CONTACTO DIRECTO</h3>
+                <p style="text-align: center; margin-bottom: 2rem; color: #666; font-size: 1.1rem;">
+                    ¿Prefieres contacto inmediato? Te atendemos directamente:
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                    <a href="tel:5520775461" 
+                       class="cta-button" 
+                       style="background: #25d366; text-align: center; text-decoration: none; font-size: 1.1rem;">
+                        <i class="fas fa-phone"></i> LLAMAR AHORA
+                    </a>
+                    <a href="https://wa.me/525520775461" 
+                       target="_blank" 
+                       class="cta-button" 
+                       style="background: #25d366; text-align: center; text-decoration: none; font-size: 1.1rem;">
+                        <i class="fab fa-whatsapp"></i> WHATSAPP
+                    </a>
+                    <a href="mailto:fernandoalonzomendoza333@gmail.com" 
+                       class="cta-button" 
+                       style="background: #ea4335; text-align: center; text-decoration: none; font-size: 1.1rem;">
+                        <i class="fas fa-envelope"></i> ENVIAR EMAIL DIRECTO
+                    </a>
+                </div>
+                
+                <div style="margin-top: 2.5rem; padding: 1.8rem; background: white; border-radius: 12px; border-left: 5px solid #ffd700;">
+                    <h4 style="color: #2c5530; margin-bottom: 0.8rem; font-size: 1.2rem;">📞 ¿POR QUÉ CONTACTARNOS DIRECTAMENTE?</h4>
+                    <p style="color: #666; font-size: 1rem; margin: 0; line-height: 1.6;">
+                        • Respuesta inmediata y personalizada<br>
+                        • Asesoría especializada sin compromiso<br>
+                        • Cotización al instante según tus necesidades<br>
+                        • Atención directa de Fernando personalmente
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+                ALONZO'S
+            </div>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Calidad y precisión en cada proyecto desde 2014</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/525520775461" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="margin-top: 2rem; color: #ccc;">&copy; 2024 ALONZO'S. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Bubble -->
+    <div class="chat-bubble" onclick="toggleChat()">
+        <i class="fas fa-comment"></i>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>Chat con ALONZO'S</h3>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                ¡Hola! Soy Fernando de ALONZO'S. ¿En qué puedo ayudarte hoy?
+            </div>
+            <div class="message bot">
+                Puedo responder preguntas sobre:
+                • Precios y presupuestos
+                • Servicios de mantenimiento  
+                • Fabricación de máquinas
+                • Tiempos de entrega
+                • Horarios y ubicación
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // Slideshow automático
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Cambiar slide cada 4 segundos
+        setInterval(nextSlide, 4000);
+
+        // Smooth scroll para los enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Chat functionality
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const userMessage = input.value.trim();
+
+            if (userMessage === '') return;
+
+            // Agregar mensaje del usuario
+            const userMsgElement = document.createElement('div');
+            userMsgElement.className = 'message user';
+            userMsgElement.textContent = userMessage;
+            messages.appendChild(userMsgElement);
+
+            // Limpiar input
+            input.value = '';
+
+            // Scroll to bottom
+            messages.scrollTop = messages.scrollHeight;
+
+            // Respuesta automática después de 1 segundo
+            setTimeout(() => {
+                const botResponse = getBotResponse(userMessage.toLowerCase());
+                const botMsgElement = document.createElement('div');
+                botMsgElement.className = 'message bot';
+                botMsgElement.textContent = botResponse;
+                messages.appendChild(botMsgElement);
+                
+                // Scroll to bottom again
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+        }
+
+        function getBotResponse(message) {
+            if (message.includes('precio') || message.includes('cuesta') || message.includes('costo') || message.includes('presupuesto')) {
+                return "Los precios varían según el proyecto. Para un presupuesto exacto, te recomiendo usar nuestro formulario online o llamarnos al 55 2077 5461 para una cotización personalizada.";
+            }
+            else if (message.includes('horario') || message.includes('hora') || message.includes('abren')) {
+                return "Nuestro horario de atención es: Lunes a Viernes de 8:00 AM a 6:00 PM, Sábados de 8:00 AM a 1:00 PM.";
+            }
+            else if (message.includes('dirección') || message.includes('ubicación') || message.includes('donde')) {
+                return "Estamos en Calle Azahares #6, Colonia 2 de Septiembre, Melchor Ocampo, Estado de México. ¡Te esperamos!";
+            }
+            else if (message.includes('mueble') || message.includes('closet') || message.includes('cocina') || message.includes('mesa')) {
+                return "Fabricamos muebles personalizados en madera y melamina. ¿Qué tipo de mueble necesitas? Puedo ayudarte a contactar con Fernando para una asesoría personalizada.";
+            }
+            else if (message.includes('mantenimiento') || message.includes('reparación') || message.includes('repara')) {
+                return "Ofrecemos mantenimiento preventivo y correctivo para maquinaria industrial. ¿Qué equipo necesita mantenimiento? Contamos con servicio a domicilio.";
+            }
+            else if (message.includes('máquina') || message.includes('maquinaria') || message.includes('fabricar')) {
+                return "Desarrollamos maquinaria especializada según necesidades específicas. ¿Qué tipo de máquina requieres? Tenemos experiencia en proyectos personalizados.";
+            }
+            else if (message.includes('teléfono') || message.includes('telefono') || message.includes('llamar')) {
+                return "Puedes llamarnos al 55 2077 5461 en horario de atención. ¡Estaremos encantados de atenderte!";
+            }
+            else if (message.includes('email') || message.includes('correo')) {
+                return "Nuestro email es fernandoalonzomendoza333@gmail.com - Puedes escribirnos y te responderemos a la brevedad.";
+            }
+            else if (message.includes('tiempo') || message.includes('entrega') || message.includes('cuándo')) {
+                return "Los tiempos de entrega varían según la complejidad del proyecto. Para muebles simples: 1-2 semanas, proyectos complejos: 3-4 semanas. Te damos una fecha exacta al confirmar el proyecto.";
+            }
+            else {
+                return "Gracias por tu mensaje. Para una atención más personalizada, te recomiendo completar el formulario de contacto online o llamarnos al 55 2077 5461. ¡Fernando te atenderá personalmente!";
+            }
+        }
+
+        // Enter key para el chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
